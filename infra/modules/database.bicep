@@ -9,11 +9,11 @@ param location string
 
 @description('Specifies the PostgreSQL version.')
 @allowed([
-  '13'
   '14'
   '15'
   '16'
   '17'
+  '18'
 ])
 param version string
 
@@ -68,12 +68,12 @@ resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2024-
   name: migrationIdentityName
 }
 
-resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2025-08-01' = {
+resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2026-10-01' = {
   name: serverName
   location: location
   sku: {
-    name: 'Standard_B1ms'
-    tier: 'Burstable'
+    name: 'Standard_D2ads_v6'
+    tier: 'GeneralPurpose'
   }
   tags: tags
   properties: {
@@ -103,7 +103,7 @@ resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2025-08-01' =
   }
 }
 
-resource postgresDatabase 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2025-08-01' = {
+resource postgresDatabase 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2026-10-01' = {
   name: databaseName
   parent: postgresServer
   properties: {
@@ -112,7 +112,7 @@ resource postgresDatabase 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2
   }
 }
 
-resource postgresEntraIdAdmin 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@2025-08-01' = {
+resource postgresEntraIdAdmin 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@2026-10-01' = {
   name: entraIdAdminObjectId
   parent: postgresServer
   properties: {
@@ -125,7 +125,7 @@ resource postgresEntraIdAdmin 'Microsoft.DBforPostgreSQL/flexibleServers/adminis
   ]
 }
 
-resource postgresMigrationIdentity 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@2025-08-01' = {
+resource postgresMigrationIdentity 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@2026-10-01' = {
   name: migrationIdentityObjectId
   parent: postgresServer
   properties: {
